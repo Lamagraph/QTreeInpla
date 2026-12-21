@@ -8,3 +8,4 @@ SparseMatrix(4,4,1,4,QTreeNode(QTreeLeaf(UserValue(None)),QTreeLeaf(UserValue(No
 SparseMatrix(3,3,3,4,QTreeNode(QTreeLeaf(UserValue(None)),QTreeNode(QTreeLeaf(UserValue(None)),QTreeLeaf(Dummy),QTreeLeaf(UserValue(None)),QTreeLeaf(Dummy)),QTreeNode(QTreeLeaf(UserValue(Some(1))),QTreeLeaf(UserValue(Some(2))),QTreeLeaf(Dummy),QTreeLeaf(Dummy)),QTreeNode(QTreeLeaf(UserValue(Some(3))),QTreeLeaf(Dummy),QTreeLeaf(Dummy),QTreeLeaf(Dummy))))
 Some(9)
 Some(16)
+SparseMatrix(1,1,1,1,QTreeLeaf(UserValue(Some(7))))

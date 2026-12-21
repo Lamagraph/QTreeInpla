@@ -171,3 +171,7 @@ r; free ifce;
 tree ~ QTreeLeaf(UserValue(Some(1)));
 QTreeReduce(r) ~ (%op_add, None, 4, tree);
 r; free ifce;
+
+SparseMatrix(1, 1, 1, 1, QTreeLeaf(UserValue(Some(7)))) ~ Dup(x, y);
+SMMask(r) ~ (%isSome, x, y);
+r; free ifce;

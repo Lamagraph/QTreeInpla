@@ -42,7 +42,7 @@ qtree_mask_f_conditional_decons(r, v1) >< True =>
 
 qtree_mask_f_conditional(r, f) >< (v1, v2) =>
   f ~ (w, v2),
-  btree_mask_f_conditional_decons(r, v1) ~ w;
+  qtree_mask_f_conditional_decons(r, v1) ~ w;
 
 
 QTreeMkNode(r) >< (nw, ne, sw, se) =>
