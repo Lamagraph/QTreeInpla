@@ -129,3 +129,9 @@ btree ~ BTreeLeaf(UserValue(Some(2)));
 
 BTreeQTreeMultiplication(r) ~ (%op_add, %op_mul, 4, btree, qtree);
 r; free qtree btree r;
+
+// [2, 3] times a uniform 2 x 2 block of 4s gives [20, 20].
+btree ~ BTreeNode(BTreeLeaf(UserValue(Some(2))), BTreeLeaf(UserValue(Some(3))));
+qtree ~ QTreeLeaf(UserValue(Some(4)));
+BTreeQTreeMultiplication(r) ~ (%op_add, %op_mul, 2, btree, qtree);
+r; free qtree btree r;

@@ -156,20 +156,21 @@ BTreeQTreeMultiplicationDeconsQLeaf(r, op_add, op_mul, size, qvval) >< BTreeLeaf
   r ~ (BTreeLeaf(UserValue(rval2)), nvals);
 
 BTreeQTreeMultiplicationDeconsQLeaf(r, op_add, op_mul, size, qval) >< BTreeNode(lhs, rhs) =>
-  halfSize << Div(size, 2),
+  size ~ Dup(size1, size2),
+  halfSize << Div(size1, 2),
   halfSize ~ Dup(halfSize1, halfSize2),
   qval ~ Dup(qval1, qval2),
-  op_add ~ Dup(op_add1, op_add2),
+  op_add ~ Dup3(op_add1, op_add2, op_add3),
   op_mul ~ Dup(op_mul1, op_mul2),
   BTreeQTreeMultiplicationDeconsQLeaf(rrhsfull, op_add1, op_mul1, halfSize1, qval1) ~ rhs,
   BTreeQTreeMultiplicationDeconsQLeaf(rlhsfull, op_add2, op_mul2, halfSize2, qval2) ~ lhs,
 
   rrhsfull ~ (rrhs, rhsnvals),
   rlhsfull ~ (rlhs, lhsnvals),
-  nvals << Add(lhsnvals, rhsnvals),
+  Eraser ~ (lhsnvals, rhsnvals),
 
-  BTreeMkNode(rtree) ~ (rlhs, rrhs),
-  r ~ (rtree, nvals);
+  // Every column of a uniform block has the same sum over both vector halves.
+  BTreeMap2(r) ~ (op_add3, size2, rlhs, rrhs);
 
 
 BTreeQTreeMultiplicationDeconsQNode(r, op_add, op_mul, size, nw, ne, sw, se) >< BTreeLeaf(bval) =>
