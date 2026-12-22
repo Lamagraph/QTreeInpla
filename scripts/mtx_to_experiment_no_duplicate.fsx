@@ -18,7 +18,9 @@ let handleFile path algorithm =
 
     let nrows, ncols, nnz = int first.[0], int first.[1], int first.[2]
 
-    let tl = Array.skip 1 linewords
+    let tl =
+        Array.skip 1 linewords
+        |> Array.filter (fun row -> algorithm <> TC || int row.[0] <> int row.[1])
 
     Directory.CreateDirectory(experimentsPath algorithm) |> ignore
 
